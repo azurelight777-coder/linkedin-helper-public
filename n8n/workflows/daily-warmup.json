@@ -1,0 +1,57 @@
+{
+  "name": "LinkedIn Helper - Daily Warmup",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 8 * * *"
+            }
+          ]
+        }
+      },
+      "name": "Cron 8:30am",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "command": "cd /path/to/linkedin-helper && npm run warmup -- {{ $json.persona }}"
+      },
+      "name": "Run Warmup",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "persona",
+              "value": "example"
+            }
+          ]
+        }
+      },
+      "name": "Set Persona",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [340, 300]
+    }
+  ],
+  "connections": {
+    "Cron 8:30am": {
+      "main": [[{ "node": "Set Persona", "type": "main", "index": 0 }]]
+    },
+    "Set Persona": {
+      "main": [[{ "node": "Run Warmup", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "_notes": "Replace /path/to/linkedin-helper with the actual repo path on your n8n host. Replace 'example' in Set Persona with your persona name. Activate after testing manually first."
+}

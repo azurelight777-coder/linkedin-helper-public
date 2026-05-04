@@ -1,0 +1,63 @@
+# LinkedIn Helper Persona Schema
+# This file documents the contract every persona file must follow.
+# Do not run the engine on this file. Copy persona.example.yaml instead.
+
+persona:
+  name: string                    # Full name as shown on LinkedIn
+  role: string                    # Current title and company
+  bio_short: string               # 1 to 2 sentences, the elevator pitch
+  linkedin_url: string            # Full profile URL
+
+voice:
+  tone:                           # 3 to 6 short adjectives
+    - string
+  examples:                       # 5 to 10 real comments or post snippets
+    - string                      # in your own voice. Quality matters.
+  avoid:                          # words, phrases, styles to never use
+    - string
+
+goals:
+  primary: string                 # The main thing this account is for
+  secondary:                      # Supporting goals
+    - string
+
+audience:
+  ideal_followers:                # Who you want consuming your content
+    - string
+  buyers:                         # Decision-makers if selling
+    - string
+
+content_interests:
+  engage_with:                    # Topics worth commenting on
+    - string
+  skip:                           # Topics to never engage
+    - string
+
+connection_targets:
+  titles:                         # Job titles to connect with
+    - string
+  industries:                     # Sectors of interest
+    - string
+  geo:                            # Geographies (countries or regions)
+    - string
+  signals:                        # Behavioural signals to filter on
+    - string                      # e.g. "posted about AI in last 14 days"
+
+posting:
+  cadence: string                 # e.g. "2/day", "1/day", "3/week"
+  times:                          # Local times in HH:MM
+    - string
+  timezone: string                # IANA tz name, or "auto" to detect
+
+modules:
+  warmup: bool                    # Enable daily warmup scrape + comments
+  posts: bool                     # Enable post drafting
+  connections: bool               # Enable connection targeting
+  leads: bool_or_string           # true, false, or "weekly"
+
+output:
+  surface: string                 # "notion" | "cloudflare" | "slack" | "email" | "markdown"
+  notion_database_id: string      # Required if surface=notion
+  cloudflare_endpoint: string     # Required if surface=cloudflare
+  slack_webhook: string           # Required if surface=slack
+  email: string                   # Required if surface=email

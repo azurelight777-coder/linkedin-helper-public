@@ -1,0 +1,47 @@
+{
+  "name": "LinkedIn Helper - Daily Connect",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * *"
+            }
+          ]
+        }
+      },
+      "name": "Cron 9am",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [{ "name": "persona", "value": "example" }]
+        }
+      },
+      "name": "Set Persona",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [340, 300]
+    },
+    {
+      "parameters": {
+        "command": "cd /path/to/linkedin-helper && npm run connect -- {{ $json.persona }}"
+      },
+      "name": "Run Connect",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [460, 300]
+    }
+  ],
+  "connections": {
+    "Cron 9am": { "main": [[{ "node": "Set Persona", "type": "main", "index": 0 }]] },
+    "Set Persona": { "main": [[{ "node": "Run Connect", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": {}
+}

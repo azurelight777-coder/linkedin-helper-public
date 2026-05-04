@@ -1,0 +1,26 @@
+{
+  "name": "linkedin-helper",
+  "version": "0.1.0",
+  "description": "Persona-agnostic LinkedIn growth engine. Human-in-loop drafts, never auto-sends.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "session:login": "node scripts/session-login.js",
+    "session:check": "node scripts/session-check.js",
+    "warmup": "node scripts/warmup.js",
+    "connect": "node scripts/connect.js",
+    "posts": "node scripts/posts.js",
+    "leads": "node scripts/leads.js",
+    "daily": "node scripts/daily.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.1",
+    "@notionhq/client": "^2.2.15",
+    "dotenv": "^16.4.5",
+    "playwright": "^1.48.0",
+    "yaml": "^2.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

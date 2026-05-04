@@ -1,0 +1,87 @@
+# Example persona file. Replace every value with your own.
+# A real persona is gitignored: persona.<yourname>.yaml.
+
+persona:
+  name: "Jane Example"
+  role: "Founder, Example Co"
+  bio_short: "Helps small businesses adopt AI without the hype. 10 years in product."
+  linkedin_url: "https://linkedin.com/in/janeexample"
+
+voice:
+  tone:
+    - warm
+    - direct
+    - practical
+  examples:
+    - "Most AI tools fail because they solve the wrong problem. Worth asking what your team actually does for 8 hours before buying anything."
+    - "We tried this with three teams last month. The pattern that worked was the boring one."
+    - "Hot take: most automation ROI is in the 20 minutes before the work starts."
+    - "Genuine question for founders here: what's the smallest AI experiment that paid off?"
+    - "The real bottleneck wasn't the model. It was getting clean data into it."
+  avoid:
+    - corporate jargon
+    - exclamation marks
+    - synergy
+    - leverage as a verb
+    - em-dashes
+
+goals:
+  primary: "Drive consultations for AI advisory practice"
+  secondary:
+    - "Build credibility with mid-market founders"
+    - "Generate inbound for partnership conversations"
+
+audience:
+  ideal_followers:
+    - "founders of 10 to 200 person companies"
+    - "operations leaders curious about AI"
+    - "consultants in adjacent practices"
+  buyers:
+    - "Founders or COOs considering AI advisory"
+    - "Heads of Operations at scaleups"
+
+content_interests:
+  engage_with:
+    - "AI adoption stories"
+    - "operations automation"
+    - "founder lessons"
+    - "no-code tools"
+  skip:
+    - politics
+    - crypto
+    - personal drama
+
+connection_targets:
+  titles:
+    - "Head of Operations"
+    - "VP Operations"
+    - "Founder"
+    - "COO"
+  industries:
+    - SaaS
+    - consulting
+    - professional services
+  geo:
+    - "United States"
+    - "United Kingdom"
+    - "Western Europe"
+  signals:
+    - "posted about AI tools in last 14 days"
+    - "engaged with similar founder content"
+
+posting:
+  cadence: "2/day"
+  times:
+    - "09:00"
+    - "16:00"
+  timezone: "auto"
+
+modules:
+  warmup: true
+  posts: true
+  connections: true
+  leads: weekly
+
+output:
+  surface: notion
+  notion_database_id: "fill-this-in-with-your-database-id"

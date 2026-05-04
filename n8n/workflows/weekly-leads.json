@@ -1,0 +1,45 @@
+{
+  "name": "LinkedIn Helper - Weekly B2B Leads",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * 1"
+            }
+          ]
+        }
+      },
+      "name": "Monday 7am",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "values": { "string": [{ "name": "persona", "value": "example" }] }
+      },
+      "name": "Set Persona",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [340, 300]
+    },
+    {
+      "parameters": {
+        "command": "cd /path/to/linkedin-helper && npm run leads -- {{ $json.persona }}"
+      },
+      "name": "Run Leads",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [460, 300]
+    }
+  ],
+  "connections": {
+    "Monday 7am": { "main": [[{ "node": "Set Persona", "type": "main", "index": 0 }]] },
+    "Set Persona": { "main": [[{ "node": "Run Leads", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": {}
+}

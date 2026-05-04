@@ -1,0 +1,45 @@
+{
+  "name": "LinkedIn Helper - Twice-Daily Post Drafts",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 6,14 * * *"
+            }
+          ]
+        }
+      },
+      "name": "Cron 6am + 2pm",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "values": { "string": [{ "name": "persona", "value": "example" }] }
+      },
+      "name": "Set Persona",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [340, 300]
+    },
+    {
+      "parameters": {
+        "command": "cd /path/to/linkedin-helper && npm run posts -- {{ $json.persona }}"
+      },
+      "name": "Run Posts",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [460, 300]
+    }
+  ],
+  "connections": {
+    "Cron 6am + 2pm": { "main": [[{ "node": "Set Persona", "type": "main", "index": 0 }]] },
+    "Set Persona": { "main": [[{ "node": "Run Posts", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": {}
+}
